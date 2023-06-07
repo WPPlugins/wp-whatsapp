@@ -31,14 +31,14 @@ if ( !class_exists('NjtReview') ) {
 
         public function doHooks() {
             $option = get_option("{$this->pluginPrefix}_review");
-            if (time() >= (int)$option && $option !== '1'){
+            // if (time() >= (int)$option && $option !== '1'){
                 add_action('admin_notices', array($this, 'add_notification'));
                 add_action("wp_ajax_{$this->pluginPrefix}_save_review", array($this, 'save_review'));
-            }
+            // }
 
-            if ($option == '1') {
+            // if ($option == '1') {
                 $this->reviewed = true;
-            }
+            // }
         }
 
         public function save_review(){
