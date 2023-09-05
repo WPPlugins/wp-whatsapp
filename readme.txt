@@ -4,7 +4,7 @@ Donate link: https://codecanyon.net/item/whatsapp-chat-wordpress/22800580
 Tags: whatsapp, whatsapp chat, woocommerce whatsapp, click to chat, whatsapp business, whats app, wame, wp social chat, join chat, wp whatsapp
 Requires at least: 3.0
 Tested up to: 6.2
-Stable tag: 3.4.2
+Stable tag: 3.4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,12 @@ Definitely yes! The pro version comes with cutting edge features and performance
 3. WhatsApp Gutenberg Block Demo
 
 == Changelog ==
+
+= Aug 9, 2023 – Version 3.4.4 =
+- Fixed: Conflict jquery-ui-tabs
+
+= Jun 14, 2023 – Version 3.4.3 =
+- Improved: Display on Posts (Show on all posts, Show on these posts, Hide on these posts) (PRO)
 
 = Jun 7, 2023 - Version 3.4.2 =
 - Improved: UI Text 

@@ -31,7 +31,7 @@
 			<th scope="row"><label for="displayCondition"><?php echo __( 'Display on Pages', 'ninjateam-whatsapp' ); ?></label></th>
 			<td>
 				<select name="displayCondition" id="displayCondition">
-					<option <?php selected( $option['displayCondition'], 'showAllPage' ); ?> value="showAllPage"><?php echo __( 'Show on all pages', 'ninjateam-whatsapp' ); ?></option>
+					<option <?php selected( $option['displayCondition'], 'showAllPage' ); ?> value="showAllPage"><?php echo __( 'Show on all pages and posts', 'ninjateam-whatsapp' ); ?></option>
 					<option <?php selected( $option['displayCondition'], 'includePages' ); ?> value="includePages"><?php echo __( 'Show on these pages...', 'ninjateam-whatsapp' ); ?></option>
                     <option <?php selected( $option['displayCondition'], 'excludePages' ); ?> value="excludePages"><?php echo __( 'Hide on these pages...', 'ninjateam-whatsapp' ); ?></option>
 				</select>
