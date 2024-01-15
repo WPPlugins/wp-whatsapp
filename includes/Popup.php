@@ -113,10 +113,14 @@ class Popup
         $postId       = apply_filters('njt_whatsapp_get_post_id_filter', $postId);
         $showInPostTypes = apply_filters( 'njt_whatsapp_display_in_post_types', array() );
 
-		if ( ! empty( $showInPostTypes ) ) {
-			$post_type = get_post_type( $postId );
+		$postType = get_post_type( $postId );
 
-			if ( in_array( $post_type, $showInPostTypes ) ) {
+        $isHiddenWidget= apply_filters('njt_whatsapp_hide_widget', false , $postId, $postType, $isPageOrShop, $option);
+
+        if ( $isHiddenWidget ) return true;
+
+		if ( ! empty( $showInPostTypes ) ) {
+			if ( in_array( $postType, $showInPostTypes ) ) {
 				return false;
 			}
 		}

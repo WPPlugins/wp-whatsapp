@@ -62,6 +62,18 @@ use NTA_WhatsApp\Helper;
                 <div id="app-woo"></div>
             </td>
         </tr>
+        <tr>
+            <th scope="row"><label for=""><?php echo __('Third party integrations (PRO)', 'ninjateam-whatsapp') ?></label></th>
+            <td>
+                <div class="nta-wa-built-in-feature">
+                    <div class="nta-wa-switch-control">
+                        <input class="njt-wa-pro" type="checkbox" id="nta-wa-dokan-enabled-switch" name="nta-wa-dokan-enabled-switch" <?php checked('OFF') ?>>
+                        <label for="nta-wa-dokan-enabled-switch" class="green njt-wa-pro-tooltip"></label>
+                    </div>
+                    <div class="nta-wa-label" style="margin-top:4px"><?php echo __('Enable Dokan vendor button', 'ninjateam-whatsapp') ?></div>
+                </div>
+            </td>
+        </tr>
     </tbody>
 </table>
 <button class="button button-large button-primary wa-save"><?php echo __('Save Changes', 'ninjateam-whatsapp') ?><span></span></button>

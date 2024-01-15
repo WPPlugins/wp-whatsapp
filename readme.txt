@@ -3,8 +3,8 @@ Contributors: ninjateam
 Donate link: https://codecanyon.net/item/whatsapp-chat-wordpress/22800580
 Tags: whatsapp, whatsapp chat, woocommerce whatsapp, click to chat, whatsapp business, whats app, wame, wp social chat, join chat, wp whatsapp
 Requires at least: 3.0
-Tested up to: 6.3.1
-Stable tag: 3.4.6
+Tested up to: 6.4.2
+Stable tag: 3.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ WhatsApp Chat plugin for WordPress allows you to add WhatsApp floating button, s
 
 It's easy to set up and works seamlessly with all cache plugins.
 
-You're free to add **multiple** customer service agents, sales rep, technical support, and more.
+You're free to add **multiple** customer service agents, sales reps, technical support, and more.
 
 [DOCUMENTATION](https://ninjateam.gitbook.io/whatsapp-for-wordpress/)
 
@@ -53,29 +53,32 @@ Add Order on WhatsApp button on WooCommerce product pages.
 - Google Tag Manager and [Google Analytics 4](https://ninjateam.org/whatsapp-chat-event-tracking-in-google-analytics-4-google-tag-manager/) (PRO)
 - Facebook Pixel (PRO)
 
-### WHY TO USE WHATSAPP FOR WORDPRESS?
+### WHY USE WHATSAPP FOR WORDPRESS?
 
 **Multiple Agent Accounts**
 WhatsApp Chat plugin allows you to add multiple accounts of your members into a WhatsApp box to display. 
+
+**Compatible with WordPress Cache Plugins**
+This WhatsApp Chat for WordPress plugin can work with many WordPress hosting caching systems and WordPress optimization plugins. Whether you're using LiteSpeed, W3 Total Cache, WP Rocket, or others, rest assured that they will shake hands.
 
 **Enhanced Customer Relationship**
 It’s always better to greet someone by name. Thus, it’s much better when your customers know whom they’re talking to. That's how you can create mutual trust through chat communication and build customer loyalty by leaving a good impression from the very first conversation.
 
 **Easy to Use**
-Pick colors to fit your website style and brand. Moreover, you can customize each agent profile depending on their working hours, daily roster, avatar, name tag and job title. 
+Pick colors to fit your website style and brand. Moreover, you can customize each agent's profile depending on their working hours, daily roster, avatar, name tag, and job title. 
 
 **Support WPML**
-Running multilingual websites? Don’t worry! You can use any WordPress translation plugins like WPML, Polylang, etc. to customize available languages on your site easily.
+Running multilingual websites? Don’t worry! You can use any WordPress translation plugins like WPML, Polylang, etc. to [translate available languages](https://ninjateam.gitbook.io/whatsapp-for-wordpress/integrations/wpml) on your site easily.
 
 **Shortcode Included**
 With shortcodes from WP WhatsApp Chat plugin, you can display the click-to-WhatsApp widget anywhere on your site. It can be a page, a post, sidebar, widget, or other elements of your website builder.
 
 **No Coding Required**
-Dedicated to designing, we've made UI/UX simple as best as we can. All you need to do is to activate the plugin, fill your WhatsApp phone numbers, customize all the available options and you're good to go! 
+Dedicated to designing, we've made UI/UX simple as best as we can. All you need to do is activate the plugin, fill in your WhatsApp phone numbers, customize all the available options, and you're good to go! 
 
 ###🚀 HOW IT WORKS
 
-After activating, you can add your WhatsApp account number for the floating widget. This is where your visitors can reach you and see multiple WhatsApp accounts of your store assistants/agents ready with his/her own name, title, avatar and greetings.
+After activating, you can add your WhatsApp account number for the floating widget. This is where your visitors can reach you and see multiple WhatsApp accounts of your store assistants/agents ready with his/her own name, title, avatar, and greetings.
 
 The visitor also knows when you/your agents back to work in the exact **remaining amount of hours and minutes** that they have to wait. This is the unique feature of WP Chat App thanks to its compatibility with all cache plugins:
 
@@ -91,14 +94,14 @@ The visitor also knows when you/your agents back to work in the exact **remainin
 
 WP Chat App plugin has been developed to be compatible with the most popular WordPress page builders, themes and plugins. 
 
-It's perfect to combine WhatsApp customer support plugin with [Facebook marketing plugins](https://1.envato.market/Marketing-Toolkit) or [FileBird](https://ninjateam.org/wordpress-media-library-folders/).
+It's perfect to combine WhatsApp customer support plugin with [WooCommerce plugins](https://yaycommerce.com/) or [FileBird](https://ninjateam.org/wordpress-media-library-folders/).
 
 ###🤟 ADS TIPS AND TRICKS
 - This plugin works seamlessly with [WhatsApp Business App](https://www.whatsapp.com/business/).
 - You can run a WhatsApp campaign on Facebook Ads. Your audience will see the call-to-action of “Send message on WhatsApp” on display ads.
 - You can suggest questions for people to tap in the omnichannel Messenger-WhatsApp marketing campaigns.
 - The WhatsApp Business app includes product catalog, away messages, quick replies and customer/order labels.
-- You can get back to those audience anytime you want.
+- You can get back to those audiences anytime you want.
 - WP Chat App plugin is optimized for WooCommerce product pages.
  
 == Installation ==
@@ -132,6 +135,10 @@ Definitely yes! The pro version comes with cutting edge features and performance
 3. WhatsApp Gutenberg Block Demo
 
 == Changelog ==
+
+= Dec 13, 2023 – Version 3.5 =
+- Added: Hook to hide widget for custom post types
+- Improved: UI tooltip
 
 = Sep 11, 2023 – Version 3.4.6 =
 - Fixed: jQuery warning
