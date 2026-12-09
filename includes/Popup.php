@@ -149,17 +149,44 @@ class Popup {
 		}
 
 		if ( $option['displayCondition'] == 'includePages' ) {
-			if ( is_array( $option['includePages'] ) && $isPageOrShop && in_array( strval( $postId ), $option['includePages'] ) ) {
+			if ( is_array( $option['includePages'] ) && $isPageOrShop && $this->isPostInList( $postId, $option['includePages'] ) ) {
 				return false;
 			}
 			return true;
 		} elseif ( $option['displayCondition'] == 'excludePages' ) {
-			if ( is_array( $option['excludePages'] ) && $isPageOrShop && in_array( strval( $postId ), $option['excludePages'] ) ) {
+			if ( is_array( $option['excludePages'] ) && $isPageOrShop && $this->isPostInList( $postId, $option['excludePages'] ) ) {
 				return true;
 			}
 		}
 
 		return false;
+	}
+
+	/**
+	 * Check if a post is in a saved list of post ids.
+	 * With WPML, ids are compared in the default language, so a page in the list
+	 * also matches its translations, whatever language was picked in the list.
+	 */
+	private function isPostInList( $postId, $list ) {
+		if ( ! is_array( $list ) ) {
+			return false;
+		}
+		$postId = $this->toDefaultLanguageId( $postId );
+		foreach ( $list as $id ) {
+			if ( $this->toDefaultLanguageId( $id ) === $postId ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private function toDefaultLanguageId( $id ) {
+		$id = absint( $id );
+		if ( $id && has_filter( 'wpml_object_id' ) ) {
+			$postType = get_post_type( $id );
+			$id       = (int) apply_filters( 'wpml_object_id', $id, $postType ? $postType : 'any', true, apply_filters( 'wpml_default_language', null ) );
+		}
+		return strval( $id );
 	}
 
 	public function get_accounts_active_and_meta() {

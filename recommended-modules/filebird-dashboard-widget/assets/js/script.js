@@ -1,5 +1,5 @@
 jQuery(document).ready(function () {
-  const install_failed = `<div class="fbv-noti-install-failed"><div class="fbv-label-error">Oops! Installation failed.</div><div>Please try <a href="${yayDashboardCross.filebird_install_url}">manual installation</a>.</div></div>`;
+  const install_failed = `<div class="fbv-noti-install-failed"><div class="fbv-label-error">Oops! Installation failed.</div><div>Please try <a href="${FBDashboardWidget.filebird_install_url}">manual installation</a>.</div></div>`;
 
   jQuery.fn.exists = function (callback) {
     var args = [].slice.call(arguments, 1);
@@ -9,8 +9,7 @@ jQuery(document).ready(function () {
     return this;
   };
 
-  // Event delegation handles both popup button and any dynamically added .fbv-cross-install
-  jQuery(document).on("click", ".fbv-cross-install", function (e) {
+  jQuery(document).on("click", "#dashboard_widget .fbv-install-button", function (e) {
     e.preventDefault();
     if (
       jQuery(this).hasClass("fbv_installing") ||
@@ -31,8 +30,8 @@ jQuery(document).ready(function () {
       url: ajaxurl,
       method: "POST",
       data: {
-        action: "yay_dashboard_filebird_cross_install",
-        nonce: yayDashboardCross.nonce,
+        action: "filebird_dashboard_widget_install",
+        nonce: FBDashboardWidget.nonce,
       },
       beforeSend: function () {
         a.focusout();
@@ -45,7 +44,7 @@ jQuery(document).ready(function () {
           a.html(done);
           a.off("click");
           a.click(() => {
-            window.location.href = yayDashboardCross.media_url;
+            window.location.href = FBDashboardWidget.media_url;
           });
         } else {
           a.removeClass("fbv_installing").addClass("fbv_error");

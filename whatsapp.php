@@ -4,7 +4,7 @@
  * Plugin Name:       WP Chat App
  * Plugin URI:        https://ninjateam.org/whatsapp-chat-wordpress/
  * Description:       Integrate your WhatsApp experience directly into your website. This is one of the best way to connect and interact with your customer.
- * Version:           3.8.2
+ * Version:           3.8.3
  * Author:            NinjaTeam
  * Author URI:        https://ninjateam.org
  * Text Domain:       wp-whatsapp
@@ -26,7 +26,7 @@ if ( function_exists( 'NTA_WhatsApp\\init' ) ) {
 }
 
 if ( ! defined( 'NTA_WHATSAPP_VERSION' ) ) {
-	define( 'NTA_WHATSAPP_VERSION', '3.8.2' );
+	define( 'NTA_WHATSAPP_VERSION', '3.8.3' );
 }
 
 if ( ! defined( 'NTA_WHATSAPP_PLUGIN_URL' ) ) {
@@ -41,9 +41,34 @@ if ( ! defined( 'NTA_WHATSAPP_BASE_NAME' ) ) {
 	define( 'NTA_WHATSAPP_BASE_NAME', plugin_basename( __FILE__ ) );
 }
 
-// Cross-sell module loader (gracefully no-op if cross-sell/ hasn't been synced yet).
-if ( file_exists( __DIR__ . '/cross-sell/loader.php' ) ) {
-	require_once __DIR__ . '/cross-sell/loader.php';
+$GLOBALS['yay_reviews_plugins'][] = [
+	'slug' => 'whatsapp_wp',
+	'name' => 'WhatsApp WP',
+	'textdomain' => 'wp-whatsapp',
+	'option_name' => 'wa_review',
+	'display_time' => 3, // after 3 days
+	'review_link' => 'https://wordpress.org/support/plugin/wp-whatsapp/reviews/#new-post',
+	'display_pages' => function (){
+		$include_pages = ['whatsapp-accounts', 'edit-whatsapp-accounts', 'whatsapp_page_nta_whatsapp_floating_widget', 'whatsapp_page_nta_whatsapp_setting'];
+		$current_screen_id = get_current_screen()->id;
+		
+		return in_array($current_screen_id, $include_pages);
+	},
+];
+
+if ( file_exists( __DIR__ . '/recommended-modules/loader.php' ) ) {
+	require_once __DIR__ . '/recommended-modules/loader.php';
+}
+
+// Register this consumer's ad-module slugs for the shared ads-toggle module (see
+// recommended-modules/ads-toggle). Per-consumer, AND-aggregated: an ad only fully disappears
+// once every consumer that registered it has toggled it off — a different consumer bundling
+// the same ad_slug is unaffected by this plugin's own toggle state. Must run AFTER the loader
+// require above — Registry only exists once recommended-modules/registry.php has loaded.
+if ( class_exists( '\YayRecommendedModules\Registry' ) ) {
+	foreach ( [ 'filebird-dashboard-widget', 'filebird-plugins-page-notification', 'filebird-sidebar-popup' ] as $njt_ad_slug ) {
+		\YayRecommendedModules\Registry::register_ads_consumer( 'whatsapp-wp', $njt_ad_slug );
+	}
 }
 
 spl_autoload_register(
@@ -69,10 +94,6 @@ spl_autoload_register(
 	}
 );
 
-if ( file_exists( __DIR__ . '/includes/Review.php' ) ) {
-	require_once __DIR__ . '/includes/Review.php';
-}
-
 require_once __DIR__ . '/vendor/autoload.php';
 
 spl_autoload_register(function ( $class ) {
@@ -96,7 +117,7 @@ add_action( 'plugins_loaded', function() {
 
 if ( ! function_exists( 'NTA_WhatsApp\\init' ) ) {
 	function init() {
-		Plugin::activate();
+		Plugin::getInstance();
 		PostType::getInstance();
 		I18n::loadPluginTextdomain();
 		Shortcode::getInstance();

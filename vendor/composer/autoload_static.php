@@ -7,14 +7,14 @@ namespace Composer\Autoload;
 class ComposerStaticInit48e3c8be37120fbb89b6d508634789d8
 {
     public static $prefixLengthsPsr4 = array (
-        'Y' =>
+        'Y' => 
         array (
             'YayCommerce\\AdminShell\\' => 23,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'YayCommerce\\AdminShell\\' =>
+        'YayCommerce\\AdminShell\\' => 
         array (
             0 => __DIR__ . '/..' . '/yaycommerce/admin-shell/src',
         ),
@@ -30,21 +30,25 @@ class ComposerStaticInit48e3c8be37120fbb89b6d508634789d8
         'YayCommerce\\AdminShell\\License\\License' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/License/License.php',
         'YayCommerce\\AdminShell\\License\\LicenseAPI' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/License/LicenseAPI.php',
         'YayCommerce\\AdminShell\\License\\LicenseHandler' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/License/LicenseHandler.php',
+        'YayCommerce\\AdminShell\\License\\LicenseState' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/License/LicenseState.php',
         'YayCommerce\\AdminShell\\License\\PluginInfoFactory' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/License/PluginInfoFactory.php',
         'YayCommerce\\AdminShell\\License\\RestAPI' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/License/RestAPI.php',
         'YayCommerce\\AdminShell\\Menu\\ExternalPluginMenuAdapter' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Menu/ExternalPluginMenuAdapter.php',
         'YayCommerce\\AdminShell\\Menu\\MenuSuppressor' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Menu/MenuSuppressor.php',
         'YayCommerce\\AdminShell\\Menu\\PagesRouter' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Menu/PagesRouter.php',
         'YayCommerce\\AdminShell\\Menu\\PluginSubmenu' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Menu/PluginSubmenu.php',
+        'YayCommerce\\AdminShell\\Menu\\SubmenuPositioner' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Menu/SubmenuPositioner.php',
         'YayCommerce\\AdminShell\\Menu\\TopLevelMenu' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Menu/TopLevelMenu.php',
         'YayCommerce\\AdminShell\\Pages\\HelpPage' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Pages/HelpPage.php',
         'YayCommerce\\AdminShell\\Pages\\LicensesPage' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Pages/LicensesPage.php',
         'YayCommerce\\AdminShell\\Pages\\RecommendedPluginsPage' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Pages/RecommendedPluginsPage.php',
+        'YayCommerce\\AdminShell\\Pages\\WooCommerceRequiredPage' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Pages/WooCommerceRequiredPage.php',
         'YayCommerce\\AdminShell\\Registry\\AddonBridge' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Registry/AddonBridge.php',
         'YayCommerce\\AdminShell\\Registry\\AddonLicenseAdapter' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Registry/AddonLicenseAdapter.php',
         'YayCommerce\\AdminShell\\Registry\\LegacyBridge' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Registry/LegacyBridge.php',
         'YayCommerce\\AdminShell\\Registry\\LicenseRegistry' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Registry/LicenseRegistry.php',
         'YayCommerce\\AdminShell\\Registry\\PluginLicenseInfo' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Registry/PluginLicenseInfo.php',
+        'YayCommerce\\AdminShell\\Support\\AdminContext' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Support/AdminContext.php',
         'YayCommerce\\AdminShell\\Support\\Slug' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/Support/Slug.php',
         'YayCommerce\\AdminShell\\VersionedLoader' => __DIR__ . '/..' . '/yaycommerce/admin-shell/src/VersionedLoader.php',
     );

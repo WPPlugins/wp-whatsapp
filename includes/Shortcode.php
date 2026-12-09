@@ -21,8 +21,16 @@ class Shortcode {
 		add_shortcode( 'njwa_button', array( $this, 'button_shortcode' ) );
 	}
 
-	public function button_shortcode( $id ) {
-		extract( $id );
+	public function button_shortcode( $atts ) {
+		$atts = shortcode_atts( array( 'id' => 0 ), $atts, 'njwa_button' );
+		$id   = absint( $atts['id'] );
+		if ( ! $id ) {
+			return '';
+		}
+
+		// Use the account's translation in the current language (WPML). Returns the same id without WPML.
+		$id = (int) apply_filters( 'wpml_object_id', $id, 'whatsapp-accounts', true );
+
 		$displayOption   = Fields::getWidgetDisplay();
 		$stylesOption    = Fields::getWidgetStyles();
 		$analyticsOption = Fields::getAnalyticsSetting();

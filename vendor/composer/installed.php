@@ -3,7 +3,7 @@
         'name' => 'yaycommerce/whatsapp-wp',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '3f0c17fe1ae891d2ba68b2a2806d6b3029b440c5',
+        'reference' => 'd67516b207930c3d18e5304d91a03022738559bc',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'yaycommerce/admin-shell' => array(
-            'pretty_version' => 'v2.6.2',
-            'version' => '2.6.2.0',
-            'reference' => '804c35ad454232d5348672bd251e3e81b3297edc',
+            'pretty_version' => 'v2.9.0',
+            'version' => '2.9.0.0',
+            'reference' => '47d0dae92ad6e09155cf0bccf12f23d0cdf6fde7',
             'type' => 'library',
             'install_path' => __DIR__ . '/../yaycommerce/admin-shell',
             'aliases' => array(),
@@ -22,7 +22,7 @@
         'yaycommerce/whatsapp-wp' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '3f0c17fe1ae891d2ba68b2a2806d6b3029b440c5',
+            'reference' => 'd67516b207930c3d18e5304d91a03022738559bc',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

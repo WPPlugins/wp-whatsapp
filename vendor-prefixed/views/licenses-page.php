@@ -25,14 +25,17 @@ namespace WhatsappScoped;
             <?php 
 // Check if any registered plugin has an inactive license
 $licensing_plugins = \apply_filters('yaycommerce_licensing_plugins', []);
+// Expired is not inactive: Pro keeps working, only updates and support stop.
 $has_inactive_license = \false;
+$has_expired_license = \false;
 foreach ($licensing_plugins as $plugin) {
     $slug = $plugin['slug'] ?? '';
     $key = get_option($slug . '_license_key', '');
     $info = get_option($slug . '_license_info', []);
-    if (empty($key) || empty($info) || 'expired' === ($info['license'] ?? '')) {
+    if (empty($key) || empty($info)) {
         $has_inactive_license = \true;
-        break;
+    } elseif (!\WhatsappScoped\YayCommerce\AdminShell\License\LicenseState::allows_updates($slug)) {
+        $has_expired_license = \true;
     }
 }
 ?>
@@ -51,9 +54,38 @@ echo $has_inactive_license ? '' : 'display:none;';
 ?></span>
                 </span>
             </div>
+            <div class="yaycommerce-license__important-notice yaycommerce-license__important-notice--expired" style="<?php 
+echo $has_expired_license ? '' : 'display:none;';
+?>">
+                <span><svg viewBox="64 64 896 896" focusable="false" data-icon="info-circle" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z" fill="#1890ff"></path><path d="M512 140c-205.4 0-372 166.6-372 372s166.6 372 372 372 372-166.6 372-372-166.6-372-372-372zm32 588c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8V456c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v272zm-32-344a48.01 48.01 0 010-96 48.01 48.01 0 010 96z" fill="#e6f7ff"></path><path d="M464 336a48 48 0 1096 0 48 48 0 10-96 0zm72 112h-48c-4.4 0-8 3.6-8 8v272c0 4.4 3.6 8 8 8h48c4.4 0 8-3.6 8-8V456c0-4.4-3.6-8-8-8z" fill="#1890ff"></path></svg></span>
+                <span>
+                    <strong><?php 
+\esc_html_e('License expired:', 'yaycommerce');
+?> </strong>
+                    <span><?php 
+\esc_html_e('Your Pro features keep working. Renew to keep receiving updates and support.', 'yaycommerce');
+?></span>
+                </span>
+            </div>
         </div>
     </header>
     <main>
+        <?php 
+if (!empty($is_network)) {
+    ?>
+        <div class="yaycommerce-license__network-notice">
+            <span>
+                <strong><?php 
+    \esc_html_e('Network Admin:', 'yaycommerce');
+    ?> </strong>
+                <?php 
+    \esc_html_e('License keys are managed per site. Activate each plugin license from the individual site\'s dashboard.', 'yaycommerce');
+    ?>
+            </span>
+        </div>
+        <?php 
+}
+?>
         <div class="message message--success" id="message-activate-success">
             <svg viewBox="64 64 896 896" focusable="false" data-icon="check-circle" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm193.5 301.7l-210.6 292a31.8 31.8 0 01-51.7 0L318.5 484.9c-3.8-5.3 0-12.7 6.5-12.7h46.9c10.2 0 19.9 4.9 25.9 13.3l71.2 98.8 157.2-218c6-8.3 15.6-13.3 25.9-13.3H699c6.5 0 10.3 7.4 6.5 12.7z"></path></svg>
             <p class="message__text"><?php 

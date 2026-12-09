@@ -1,9 +1,9 @@
 <?php
 /**
- * YayCrossSell consumer loader.
+ * YayRecommendedModules consumer loader.
  *
  * Required by each consumer plugin's main file:
- *   require_once __DIR__ . '/cross-sell/loader.php';
+ *   require_once __DIR__ . '/recommended-modules/loader.php';
  *
  * Probes both layouts so the same file works in:
  *   - source repo: modules/<name>/register.php

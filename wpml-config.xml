@@ -5,6 +5,10 @@
   <custom-fields>
     <custom-field action="translate">nta_wa_account_info</custom-field>
     <custom-field action="translate">nta_wa_button_styles</custom-field>
+    <custom-field action="copy">nta_wa_widget_show</custom-field>
+    <custom-field action="copy">nta_wa_widget_position</custom-field>
+    <custom-field action="copy">nta_wa_wc_show</custom-field>
+    <custom-field action="copy">nta_wa_wc_position</custom-field>
   </custom-fields>
   <admin-texts>
     <key name="nta_wa_widget_display">

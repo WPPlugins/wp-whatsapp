@@ -122,10 +122,12 @@ class PostType {
 	public function get_active_widget_accounts() {
 		return $this->get_posts(
 			array(
-				'meta_key'   => 'nta_wa_widget_position',
-				'orderby'    => 'meta_value_num',
-				'order'      => 'ASC',
-				'meta_query' => array(
+				// Let WPML filter the accounts by the current language.
+				'suppress_filters' => false,
+				'meta_key'         => 'nta_wa_widget_position',
+				'orderby'          => 'meta_value_num',
+				'order'            => 'ASC',
+				'meta_query'       => array(
 					array(
 						'key'     => 'nta_wa_widget_show',
 						'value'   => 'ON',
@@ -139,10 +141,12 @@ class PostType {
 	public function get_active_woocommerce_accounts() {
 		return $this->get_posts(
 			array(
-				'meta_key'   => 'nta_wa_wc_position',
-				'orderby'    => 'meta_value_num',
-				'order'      => 'ASC',
-				'meta_query' => array(
+				// Let WPML filter the accounts by the current language.
+				'suppress_filters' => false,
+				'meta_key'         => 'nta_wa_wc_position',
+				'orderby'          => 'meta_value_num',
+				'order'            => 'ASC',
+				'meta_query'       => array(
 					array(
 						'key'     => 'nta_wa_wc_show',
 						'value'   => 'ON',

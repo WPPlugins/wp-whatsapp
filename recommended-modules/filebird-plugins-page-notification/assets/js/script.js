@@ -1,5 +1,5 @@
 jQuery(document).ready(function () {
-  const install_failed = `<div class="fbv-noti-install-failed"><div class="fbv-label-error">Oops! Installation failed.</div><div>Please try <a href="${yayNotificationCross.filebird_install_url}">manual installation</a>.</div></div>`;
+  const install_failed = `<div class="fbv-noti-install-failed"><div class="fbv-label-error">Oops! Installation failed.</div><div>Please try <a href="${FBPluginsPageNotification.filebird_install_url}">manual installation</a>.</div></div>`;
 
   jQuery.fn.exists = function (callback) {
     var args = [].slice.call(arguments, 1);
@@ -9,28 +9,47 @@ jQuery(document).ready(function () {
     return this;
   };
 
-  jQuery(".fbv-cross-link.fbv-cross-hide-notification").click(function () {
+  jQuery("#yay-fb-banner-wrapper button.notice-dismiss").click(function () {
     jQuery
       .ajax({
         url: ajaxurl,
         type: "POST",
         dataType: "json",
         data: {
-          action: "yay_notification_filebird_cross_hide",
-          nonce: yayNotificationCross.nonce,
+          action: "filebird_plugins_page_notification_hide",
+          nonce: FBPluginsPageNotification.nonce,
+          days: 7
+        },
+      })
+      .done(function (result) {
+        if (!result.success) {
+          console.log("Error", result.data.status);
+        }
+      });
+  });
+
+  jQuery(".fbv-nothanks-link.fbv-nothanks-notification").click(function () {
+    jQuery
+      .ajax({
+        url: ajaxurl,
+        type: "POST",
+        dataType: "json",
+        data: {
+          action: "filebird_plugins_page_notification_hide",
+          nonce: FBPluginsPageNotification.nonce,
         },
       })
       .done(function (result) {
         if (result.success) {
-          jQuery("#yay-ads-wrapper button.notice-dismiss").click();
+          jQuery("#yay-fb-banner-wrapper").hide("slow");
         } else {
           console.log("Error", result.data.status);
         }
       });
   });
 
-  // Event delegation handles both popup button and any dynamically added .fbv-cross-install
-  jQuery(document).on("click", ".fbv-cross-install", function (e) {
+
+  jQuery(document).on("click", ".fbv-install-button", function (e) {
     e.preventDefault();
     if (
       jQuery(this).hasClass("fbv_installing") ||
@@ -49,8 +68,8 @@ jQuery(document).ready(function () {
       url: ajaxurl,
       method: "POST",
       data: {
-        action: "yay_notification_filebird_cross_install",
-        nonce: yayNotificationCross.nonce,
+        action: "filebird_plugins_page_notification_install",
+        nonce: FBPluginsPageNotification.nonce,
       },
       beforeSend: function () {
         a.focusout();
@@ -63,7 +82,7 @@ jQuery(document).ready(function () {
           a.html(done);
           a.off("click");
           a.click(() => {
-            window.location.href = yayNotificationCross.media_url;
+            window.location.href = FBPluginsPageNotification.media_url;
           });
         } else {
           a.removeClass("fbv_installing").addClass("fbv_error");

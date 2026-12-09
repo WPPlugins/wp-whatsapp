@@ -9,6 +9,25 @@ if ( isset( $_GET['tab'] ) ) {
 	<h1><?php echo esc_html__( 'Settings', 'wp-whatsapp' ); ?>	</h1>
 
 	<?php settings_errors(); ?>
+
+	<?php if ( function_exists( 'njt_ads_toggle_consumer_is_enabled' ) ) : ?>
+	<div class="notice notice-info" style="padding: 12px 16px;">
+		<div id="njt-ads-toggle-whatsapp-wp"></div>
+	</div>
+	<script>
+	jQuery(function ($) {
+		if (typeof njtAdsToggleRender === 'function') {
+			njtAdsToggleRender('#njt-ads-toggle-whatsapp-wp', {
+				consumerSlug: 'whatsapp-wp',
+				title: '<?php echo esc_js( __( 'Show ads', 'ninjateam-whatsapp' ) ); ?>',
+				description: '<?php echo esc_js( __( 'Show partner recommendations (FileBird, etc.) in your admin area.', 'ninjateam-whatsapp' ) ); ?>',
+				checked: <?php echo njt_ads_toggle_consumer_is_enabled( 'whatsapp-wp' ) ? 'true' : 'false'; ?>
+			});
+		}
+	});
+	</script>
+	<?php endif; ?>
+
 	<div id="njt-tabs">
 		<ul class="nav-tab-wrapper nta-tab-wrapper">
 			<li><a href="#tabs-1" class="nav-tab nta-selected-tab" data-action="njt_wa_save_woocommerce_setting"><?php echo esc_html__( 'WooCommerce Button', 'wp-whatsapp' ); ?></a></li>

@@ -77,9 +77,13 @@ class Woocommerce {
 			return $html;
 		}
 
+		$html .= '<div class="nta-woo-products-container">';
+
 		foreach ( $this->activeAccounts as $row ) {
 			$html .= '<div class="nta-woo-products-button">' . do_shortcode( '[njwa_button id="' . esc_attr( $row->ID ) . '"]' ) . '</div>';
 		}
+
+		$html .= '</div>';
 
 		return $html;
 	}
@@ -108,10 +112,11 @@ class Woocommerce {
 			return $post_excerpt;
 		}
 
-		$btnContent = '';
+		$btnContent = '<div class="nta-woo-products-container">';
 		foreach ( $this->activeAccounts as $row ) {
 			$btnContent .= '<div class="nta-woo-products-button">' . do_shortcode( '[njwa_button id="' . $row->ID . '"]' ) . '</div>';
 		}
+		$btnContent .= '</div>';
 
 		return $post_excerpt . $btnContent;
 	}
@@ -121,10 +126,11 @@ class Woocommerce {
 			return $content;
 		}
 
-		$btnContent = '';
+		$btnContent = '<div class="nta-woo-products-container">';
 		foreach ( $this->activeAccounts as $row ) {
 			$btnContent .= '<div class="nta-woo-products-button">' . do_shortcode( '[njwa_button id="' . $row->ID . '"]' ) . '</div>';
 		}
+		$btnContent .= '</div>';
 
 		return $content . $btnContent;
 	}
@@ -136,8 +142,12 @@ class Woocommerce {
 			return;
 		}
 
+		echo '<div class="nta-woo-products-container">';
+
 		foreach ( $this->activeAccounts as $row ) {
 			echo '<div class="nta-woo-products-button">' . do_shortcode( '[njwa_button id="' . esc_attr( $row->ID ) . '"]' ) . '</div>';
 		}
+
+		echo '</div>';
 	}
 }
